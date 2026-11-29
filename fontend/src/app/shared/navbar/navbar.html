@@ -1,1 +1,15 @@
-<p>navbar works!</p>
+<header class="navbar">
+  <button class="menu-btn" type="button" (click)="menuToggle.emit()" aria-label="Menu">☰</button>
+
+  <a class="brand" routerLink="/">
+    <span class="logo">🔬</span>
+    <span>Lab<b>Share</b></span>
+  </a>
+
+  <nav class="links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/equipment" routerLinkActive="active">Equipment</a>
+    <a routerLink="/reservations" routerLinkActive="active">Reservations</a>
+    <a routerLink="/jobs" routerLinkActive="active">Jobs</a>
+  </nav>
+</header>

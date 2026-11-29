@@ -1,0 +1,9 @@
+.layout {
+  display: flex;
+  min-height: calc(100vh - var(--nav-h));
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}

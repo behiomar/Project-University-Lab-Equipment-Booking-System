@@ -1,0 +1,54 @@
+<div class="page">
+  <h1>Poster un job</h1>
+  <p class="page-sub">Décris le gig w el budget (entre 5 w 10000 TND).</p>
+
+  <form class="panel" [formGroup]="form" (ngSubmit)="submit()">
+
+    <div>
+      <label>Titre</label>
+      <input formControlName="title">
+      <small class="error" *ngIf="f['title'].touched && f['title'].invalid">
+        Titre obligatoire (5 à 100 caractères)
+      </small>
+    </div>
+
+    <div>
+      <label>Description</label>
+      <textarea formControlName="description" rows="5"></textarea>
+      <small class="error" *ngIf="f['description'].touched && f['description'].invalid">
+        Description obligatoire (20 caractères minimum)
+      </small>
+    </div>
+
+    <div>
+      <label>Budget (TND)</label>
+      <input type="number" formControlName="budget">
+      <small class="error" *ngIf="f['budget'].touched && f['budget'].invalid">
+        Budget obligatoire, entre 5 et 10000
+      </small>
+    </div>
+
+    <div>
+      <label>Skills</label>
+      <input formControlName="skills" placeholder="logo, photoshop, calcul">
+      <p class="hint">Sépare les skills b virgule.</p>
+    </div>
+
+    <div>
+      <label>Deadline</label>
+      <input type="date" formControlName="deadline">
+    </div>
+
+    <div>
+      <label class="check"><input type="checkbox" formControlName="urgent"> Urgent</label>
+    </div>
+
+    <div class="alert alert-error" *ngFor="let e of serverErrors">{{ e }}</div>
+
+    <button type="submit" [disabled]="form.invalid || loading">
+      {{ loading ? 'Envoi...' : 'Publier' }}
+    </button>
+    <a class="btn" routerLink="/jobs" style="margin-left:8px">Annuler</a>
+
+  </form>
+</div>

@@ -4,6 +4,7 @@ export interface Equipment {
   category: string;
   description: string;
   image?: string | null;
+  price?: number;
   quantity: number;
   status: string;
 }

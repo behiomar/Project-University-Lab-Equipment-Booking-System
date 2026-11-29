@@ -1,0 +1,21 @@
+<div class="page">
+  <a routerLink="/jobs">← Retour</a>
+
+  <p class="empty" *ngIf="loading">Chargement...</p>
+  <div class="alert alert-error" *ngIf="error">{{ error }}</div>
+
+  <div class="panel" *ngIf="job" style="margin-top:16px">
+    <span class="badge" *ngIf="job.urgent">Urgent</span>
+    <h1>{{ job.title }}</h1>
+    <p class="price">{{ job.budget }} TND</p>
+    <p style="color:#cbd5e1">{{ job.description }}</p>
+
+    <div class="chips" style="margin:14px 0">
+      <span class="chip" *ngFor="let s of job.skills">{{ s }}</span>
+    </div>
+
+    <p class="hint" *ngIf="job.deadline">Deadline: {{ job.deadline | date:'dd/MM/yyyy' }}</p>
+    <p class="hint">Statut: {{ job.status }}</p>
+    <p class="hint">Publié le: {{ job.created_at | date:'dd/MM/yyyy' }}</p>
+  </div>
+</div>

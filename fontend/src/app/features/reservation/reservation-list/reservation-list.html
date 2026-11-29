@@ -1,0 +1,52 @@
+<div class="page">
+  <h1>Reservations</h1>
+  <p class="page-sub">Reserver equipment .</p>
+
+  <div class="panel">
+    <h2>Nouvelle reservation</h2>
+
+    <div>
+      <label>Equipment</label>
+      <select [(ngModel)]="equipmentId">
+        <option [ngValue]="null">-- equipment --</option>
+        <option *ngFor="let e of equipments" [ngValue]="e.id">{{ e.name }}</option>
+      </select>
+    </div>
+
+    <div style="margin-top:14px">
+      <label>Min</label>
+      <input type="date" [(ngModel)]="startDate">
+    </div>
+
+    <div style="margin:14px 0">
+      <label>Ila</label>
+      <input type="date" [(ngModel)]="endDate">
+    </div>
+
+    <button type="submit" (click)="book()">Reserver</button>
+
+    <div *ngIf="message" class="alert" [class.alert-error]="isError" [class.alert-ok]="!isError">
+      {{ message }}
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Mes reservations actives</h2>
+
+    <p class="empty" *ngIf="reservations.length === 0">Aucune reservation.</p>
+
+    <table *ngIf="reservations.length > 0">
+      <thead>
+        <tr><th>Equipment</th><th>Min</th><th>Ila</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of reservations">
+          <td>{{ r.equipment_name || ('#' + r.equipment_id) }}</td>
+          <td>{{ r.start_date }}</td>
+          <td>{{ r.end_date }}</td>
+          <td><button type="button" class="btn-danger" (click)="cancel(r.id)">Annuler</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

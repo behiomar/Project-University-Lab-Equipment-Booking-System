@@ -10,21 +10,21 @@ exports.findById = async (id) => {
   return rows[0] || null;
 };
 
-exports.create = async ({ name, category, description, quantity, status, image }) => {
+exports.create = async ({ name, category, description, price, quantity, status, image }) => {
   const [result] = await pool.query(
-    `INSERT INTO equipment (name, category, description, quantity, status, image)
-     VALUES (?, ?, ?, ?, ?, ?)`,
-    [name, category, description, quantity, status, image]
+    `INSERT INTO equipment (name, category, description, price, quantity, status, image)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [name, category, description, price, quantity, status, image]
   );
   return exports.findById(result.insertId);
 };
 
-exports.update = async (id, { name, category, description, quantity, status, image }) => {
+exports.update = async (id, { name, category, description, price, quantity, status, image }) => {
   await pool.query(
     `UPDATE equipment
-     SET name = ?, category = ?, description = ?, quantity = ?, status = ?, image = ?
+     SET name = ?, category = ?, description = ?, price = ?, quantity = ?, status = ?, image = ?
      WHERE id = ?`,
-    [name, category, description, quantity, status, image, id]
+    [name, category, description, price, quantity, status, image, id]
   );
   return exports.findById(id);
 };

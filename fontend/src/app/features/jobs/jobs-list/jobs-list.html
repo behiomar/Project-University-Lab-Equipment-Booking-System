@@ -1,0 +1,38 @@
+<div class="page">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+    <div>
+      <h1>Jobs disponibles</h1>
+      <p class="page-sub">Gigs postés par les étudiants</p>
+    </div>
+    <a class="btn btn-primary" routerLink="/jobs/new">+ Poster un job</a>
+  </div>
+
+  <p class="empty" *ngIf="loading">Chargement...</p>
+  <div class="alert alert-error" *ngIf="error">{{ error }}</div>
+  <p class="empty" *ngIf="!loading && !error && jobs.length === 0">Aucun job pour le moment.</p>
+
+  <div class="ui-grid">
+    <div class="ui-card" *ngFor="let job of jobs">
+      <span class="badge" *ngIf="job.urgent">Urgent</span>
+      <h3>{{ job.title }}</h3>
+      <p>{{ job.description | slice:0:100 }}{{ job.description.length > 100 ? '...' : '' }}</p>
+      <span class="price">{{ job.budget }} TND</span>
+
+      <div class="chips">
+        <span class="chip" *ngFor="let s of job.skills">{{ s }}</span>
+      </div>
+
+      <small *ngIf="job.deadline" style="color:var(--muted)">
+        Deadline: {{ job.deadline | date:'dd/MM/yyyy' }}
+      </small>
+
+      <a class="btn" [routerLink]="['/jobs', job.id]">Voir détails</a>
+    </div>
+  </div>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button type="button" (click)="goTo(page - 1)" [disabled]="page === 1">Précédent</button>
+    <span>{{ page }} / {{ totalPages }}</span>
+    <button type="button" (click)="goTo(page + 1)" [disabled]="page === totalPages">Suivant</button>
+  </div>
+</div>

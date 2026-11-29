@@ -1,1 +1,28 @@
-<p>sidebar works!</p>
+<aside class="sidebar" [class.open]="open()">
+
+  <p class="group">Browse</p>
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closed.emit()">
+    <span>🏠</span> Home
+  </a>
+
+  <p class="group">Equipment</p>
+  <a routerLink="/equipment" routerLinkActive="active" (click)="closed.emit()">
+    <span>🧪</span> Manage equipment
+  </a>
+  <a routerLink="/reservations" routerLinkActive="active" (click)="closed.emit()">
+    <span>📅</span> My reservations
+  </a>
+
+  <p class="group">Marketplace</p>
+  <a routerLink="/jobs" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closed.emit()">
+    <span>💼</span> Jobs
+  </a>
+  <a routerLink="/jobs/new" routerLinkActive="active" (click)="closed.emit()">
+    <span>➕</span> Post a job
+  </a>
+
+</aside>
+
+@if (open()) {
+  <div class="backdrop" (click)="closed.emit()"></div>
+}

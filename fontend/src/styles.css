@@ -1,1 +1,124 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #0a0d13;
+  --panel: #121722;
+  --panel-2: #161c28;
+  --line: #252e3e;
+  --text: #f1f5f9;
+  --muted: #8b95a8;
+  --accent: #f59e0b;
+  --accent-2: #ea580c;
+  --danger: #fb7185;
+  --ok: #4ade80;
+  --nav-h: 60px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: var(--accent); }
+h1 { font-size: 28px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.3px; }
+h2 { font-size: 20px; font-weight: 700; margin: 0 0 14px; }
+h3 { margin: 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+
+/* Page layout */
+.page { max-width: 1100px; margin: 0 auto; padding: 32px 24px 60px; }
+.page-sub { color: var(--muted); margin: 0 0 24px; }
+
+.panel {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 24px;
+}
+
+/* Forms */
+label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+
+input, select, textarea {
+  width: 100%;
+  max-width: 420px;
+  padding: 10px 12px;
+  background: #0d121b;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+textarea { min-height: 100px; resize: vertical; }
+input[type='file'] { padding: 8px; }
+input[type='checkbox'] { width: auto; max-width: none; accent-color: var(--accent); }
+form > div { margin-bottom: 14px; }
+.check { display: flex; align-items: center; gap: 8px; color: var(--text); }
+
+/* Buttons */
+button, .btn {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+}
+button:hover, .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+button[type='submit'], .btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #17120a;
+  border-color: transparent;
+}
+.btn-danger { color: var(--danger); border-color: rgba(251, 113, 133, 0.4); }
+button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Messages */
+.error, small.error { color: var(--danger); font-size: 13px; display: block; margin-top: 4px; }
+.alert { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); margin: 12px 0; }
+.alert-error { color: var(--danger); border-color: rgba(251, 113, 133, 0.4); background: rgba(251, 113, 133, 0.08); }
+.alert-ok { color: var(--ok); border-color: rgba(74, 222, 128, 0.4); background: rgba(74, 222, 128, 0.08); }
+.empty { color: var(--muted); text-align: center; padding: 24px; }
+.hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+
+/* Cards (Jobs) */
+.ui-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
+.ui-card {
+  position: relative;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.ui-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 16px 36px rgba(245, 158, 11, 0.12); }
+.ui-card p { color: #929db0; font-size: 14px; margin: 0; }
+.price { font-size: 20px; font-weight: 800; color: #fbbf24; }
+
+.badge { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(251, 113, 133, 0.15); color: var(--danger); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { background: rgba(245, 158, 11, 0.12); color: #fbbf24; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.pagination { display: flex; gap: 14px; align-items: center; justify-content: center; margin-top: 24px; }

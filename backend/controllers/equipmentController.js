@@ -27,7 +27,7 @@ exports.getById = async (req, res) => {
 
 exports.create = async (req, res) => {
   try {
-    const { name, category, description, quantity, status } = req.body;
+    const { name, category, description, price, quantity, status } = req.body;
 
     if (!name || !category || !description) {
       if (req.file) deleteImage(req.file.filename);
@@ -37,15 +37,17 @@ exports.create = async (req, res) => {
     }
 
     const qty = Number(quantity) || 0;
-    if (qty < 0) {
+    const prc = Number(price) || 0;
+    if (qty < 0 || prc < 0) {
       if (req.file) deleteImage(req.file.filename);
-      return res.status(400).json({ message: 'quantity must be >= 0' });
+      return res.status(400).json({ message: 'quantity and price must be >= 0' });
     }
 
     const item = await Equipment.create({
       name: name.trim(),
       category: category.trim(),
       description: description.trim(),
+      price: prc,
       quantity: qty,
       status: validStatus.includes(status) ? status : 'Available',
       image: req.file ? req.file.filename : null
@@ -71,14 +73,16 @@ exports.update = async (req, res) => {
       return res.status(404).json({ message: 'Equipment not found' });
     }
 
-    const { name, category, description, quantity, status } = req.body;
+    const { name, category, description, price, quantity, status } = req.body;
 
     const updated = await Equipment.update(req.params.id, {
       name: name ?? existing.name,
       category: category ?? existing.category,
       description: description ?? existing.description,
+      price: price !== undefined ? Number(price) : existing.price,
       quantity: quantity !== undefined ? Number(quantity) : existing.quantity,
       status: validStatus.includes(status) ? status : existing.status,
+      // Taswira jdida: tetbaddel. Sinon el 9dima tebqa.
       image: req.file ? req.file.filename : existing.image
     });
 
