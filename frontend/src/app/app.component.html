@@ -1,0 +1,16 @@
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" routerLink="/login"><span class="brand-mark">UL</span><span>Lab<span class="brand-light">Reserve</span></span></a>
+    <nav aria-label="Main navigation">
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/profile" routerLinkActive="active">My profile</a>
+        <button class="nav-logout" type="button" (click)="logout()">Sign out</button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active">Sign in</a>
+        <a class="nav-cta" routerLink="/register">Create account</a>
+      }
+    </nav>
+  </header>
+  <main><router-outlet /></main>
+  <footer>University Lab Equipment Booking System <span>·</span> Simple, secure access</footer>
+</div>

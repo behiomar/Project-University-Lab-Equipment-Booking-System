@@ -1,0 +1,12 @@
+<section class="auth-layout">
+  <div class="intro"><div class="eyebrow"><span></span> UNIVERSITY LAB PORTAL</div><h1>Your lab.<br><em>Your schedule.</em></h1><p>Sign in to manage your account and get ready to reserve the equipment you need.</p><div class="intro-note"><span class="note-icon">✦</span><span>One place for your university lab access.</span></div></div>
+  <div class="auth-card"><div class="card-heading"><div class="mini-mark">UL</div><h2>Welcome back</h2><p>Enter your details to access your account.</p></div>
+    @if (error) { <div class="alert" role="alert">{{ error }}</div> }
+    <form (ngSubmit)="login()" #loginForm="ngForm">
+      <label for="email">Email address</label><input id="email" name="email" type="email" [(ngModel)]="email" placeholder="you@university.edu" autocomplete="email" required email>
+      <div class="label-row"><label for="password">Password</label></div><input id="password" name="password" type="password" [(ngModel)]="password" placeholder="Enter your password" autocomplete="current-password" required>
+      <button class="submit-btn" type="submit" [disabled]="loading || loginForm.invalid">{{ loading ? 'Signing in…' : 'Sign in' }} <span>→</span></button>
+    </form>
+    <p class="switch-auth">New to LabReserve? <a routerLink="/register">Create an account</a></p>
+  </div>
+</section>
